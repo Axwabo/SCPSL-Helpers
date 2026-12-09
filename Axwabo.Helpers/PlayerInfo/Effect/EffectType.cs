@@ -109,6 +109,10 @@ public enum EffectType
 
     AnomalousRegeneration,
     AnomalousTarget,
-    FocusedVision
+    FocusedVision,
+
+    BarbedWire,
+    Hexed,
+    MouseLock
 
 }
