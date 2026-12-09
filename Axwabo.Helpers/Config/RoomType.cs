@@ -139,6 +139,7 @@ public enum RoomType
     [RoomName("HCZ_MicroHID_New")]
     HczMicroHid,
 
+    [Obsolete($"Use {nameof(SzExterior)} instead.")]
     [RoomName("Outside")]
     Outside,
 
@@ -270,6 +271,30 @@ public enum RoomType
     HczWaysideIncinerator,
 
     [RoomName("HCZ_Intersection_Ramp")]
-    HczRampTunnel
+    HczRampTunnel,
+
+    [RoomName("LCZ_ChkpC")]
+    LczCheckpointC,
+
+    [RoomName("HCZ_ChkpC")]
+    HczCheckpointC,
+
+    [RoomName("LCZ_Plants_2")]
+    LczGreenhouse2,
+
+    [RoomName("SurfaceZone_ArtPass")]
+    SzExterior,
+
+    [RoomName("SZ_GATE_A")]
+    SzGateA,
+
+    [RoomName("SZ_GATE_A")]
+    SzGateB,
+
+    [RoomName("SZ_CASSIE_ROOM")]
+    SzCassie,
+
+    [RoomName("SZ_GARAGE")]
+    SzGarage
 
 }
