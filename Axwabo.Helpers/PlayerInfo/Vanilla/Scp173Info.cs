@@ -31,7 +31,7 @@ public class Scp173Info : PlayerInfoBase
             blink._initialStopTime - time,
             blink._endSustainTime - time,
             breakneck.IsActive,
-            breakneck._disableTime - breakneck.Elapsed,
+            breakneck._autoDisableTime - breakneck.Elapsed,
             breakneck.Cooldown,
             routines.Tantrum.Cooldown,
             BasicRoleInfo.Get(player)
@@ -123,7 +123,7 @@ public class Scp173Info : PlayerInfoBase
         if (BreakneckSpeedsActive && BreakneckSpeedsRemainingTime > 0)
         {
             breakneck._duration.Restart();
-            breakneck._disableTime = BreakneckSpeedsRemainingTime;
+            breakneck._autoDisableTime = BreakneckSpeedsRemainingTime;
         }
 
         BreakneckSpeedsCooldown.ApplyTo(breakneck.Cooldown);

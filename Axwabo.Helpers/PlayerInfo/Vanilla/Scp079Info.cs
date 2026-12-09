@@ -39,7 +39,7 @@ public class Scp079Info : PlayerInfoBase
         return new Scp079Info(
             tierManager.TotalExp,
             routines.AuxManager.CurrentAux,
-            routines.CurrentCameraSync.CurrentCamera,
+            routines.CurrentCameraSync.TryGetCurrentCamera(out var camera) ? camera : null,
             zoneBlackout._cooldownTimer,
             routines.TeslaAbility._nextUseTime - time,
             GetMarkedRoomsDelta(routines.RewardManager._markedRooms),
@@ -162,7 +162,8 @@ public class Scp079Info : PlayerInfoBase
 
         routines.TierManager.TotalExp = Experience;
         routines.AuxManager.CurrentAux = AuxiliaryPower;
-        routines.CurrentCameraSync.CurrentCamera = CurrentCamera;
+        if (CurrentCamera)
+            routines.CurrentCameraSync.SetCurrentCamera(CurrentCamera);
 
         var zoneBlackout = routines.ZoneBlackout;
         zoneBlackout._syncZone = FacilityZone.None;
